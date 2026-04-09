@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OKR 2026 ERICA - A CHE PUNTO SIAMO</title>
+  <style>
+    :root {
+      --obj1: #7c6ee0;
+      --obj1-soft: #ede9fb;
+      --obj1-mid: #b8abef;
+      --obj2: #3aab8c;
+      --obj2-soft: #e2f5ef;
+      --obj2-mid: #8dd4bc;
+      --bg: #f7f5fc;
+      --card: #ffffff;
+      --text: #2f2647;
+      --muted: #6d6487;
+      --warning: #f0b35f;
+      --border: rgba(140,120,220,0.18);
+      --shadow: 0 10px 32px rgba(91,68,168,0.10);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(140,120,220,0.15), transparent 28%),
+        radial-gradient(circle at top right, rgba(58,171,140,0.10), transparent 26%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 36px 20px 72px;
+    }
+
+    .container { max-width: 1160px; margin: 0 auto; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #7c6ee0 0%, #a390ed 100%);
+      color: white;
+      border-radius: 28px;
+      padding: 36px 36px 30px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 340px; height: 340px;
+      right: -120px; top: -100px;
+      background: rgba(255,255,255,0.09);
+      border-radius: 50%;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 2rem; letter-spacing: -0.03em; }
+    .hero p { margin: 0; max-width: 820px; font-size: 1rem; color: rgba(255,255,255,0.92); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .pill {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.93rem;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ── OVERVIEW CARDS ── */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .overview-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .overview-icon {
+      width: 46px; height: 46px;
+      border-radius: 14px;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .overview-icon.i1 { background: var(--obj1-soft); }
+    .overview-icon.i2 { background: var(--obj2-soft); }
+    .overview-icon.ix { background: #f3eefc; }
+    .overview-card h3 { margin: 0 0 4px; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+    .overview-value { font-size: 1.9rem; font-weight: 800; margin-bottom: 4px; }
+    .ov1 { color: var(--obj1); }
+    .ov2 { color: var(--obj2); }
+    .overview-card p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      margin: 40px 0 14px;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title-icon {
+      width: 40px; height: 40px;
+      border-radius: 13px;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .st1 { background: var(--obj1-soft); }
+    .st2 { background: var(--obj2-soft); }
+    .weight-badge {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f0ecfc;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+
+    /* ── GOAL CARD ── */
+    .goal-card {
+      background: var(--card);
+      border-radius: 28px;
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid transparent;
+    }
+    .goal-card.g1 { border-left-color: var(--obj1); }
+    .goal-card.g2 { border-left-color: var(--obj2); }
+
+    .goal-top {
+      display: grid;
+      grid-template-columns: 1.4fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .goal-top { grid-template-columns: 1fr; } }
+
+    .goal-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 0; }
+    .goal-badge {
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 0.82rem;
+      text-align: center; line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .gb1 { background: var(--obj1-soft); color: var(--obj1); }
+    .gb2 { background: var(--obj2-soft); color: var(--obj2); }
+
+    .goal-title h2 { margin: 0 0 8px; font-size: 1.25rem; line-height: 1.25; }
+    .goal-title p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .progress-panel {
+      background: linear-gradient(180deg, #faf8ff 0%, #f2eefb 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .progress-panel.p2 {
+      background: linear-gradient(180deg, #f4fcf9 0%, #e8f6f1 100%);
+      border-color: rgba(58,171,140,0.2);
+    }
+    .progress-number { font-size: 2rem; font-weight: 800; margin-bottom: 10px; }
+    .pn1 { color: var(--obj1); }
+    .pn2 { color: var(--obj2); }
+    .bar {
+      width: 100%; height: 13px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .bar.b1 { background: rgba(124,110,224,0.14); }
+    .bar.b2 { background: rgba(58,171,140,0.14); }
+    .bar > span { display: block; height: 100%; border-radius: 999px; }
+    .bar.b1 > span { background: linear-gradient(90deg, var(--obj1) 0%, var(--obj1-mid) 100%); }
+    .bar.b2 > span { background: linear-gradient(90deg, var(--obj2) 0%, var(--obj2-mid) 100%); }
+    .mini-label { font-size: 0.93rem; color: var(--muted); margin-top: 5px; }
+
+    /* ── KR DETAILS ── */
+    details {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fcfbff;
+    }
+    details.d2 { background: #f7fdfb; border-color: rgba(58,171,140,0.18); }
+
+    summary {
+      padding: 16px 20px;
+      cursor: pointer;
+      font-size: 0.96rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::marker { display: none; }
+
+    .summary-left { display: flex; align-items: center; gap: 10px; flex: 1; }
+
+    .kr-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .kd1 { background: var(--obj1); box-shadow: 0 0 0 6px rgba(124,110,224,0.12); }
+    .kd2 { background: var(--obj2); box-shadow: 0 0 0 6px rgba(58,171,140,0.12); }
+
+    .chevron {
+      width: 20px; height: 20px;
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: transform 0.2s;
+    }
+    details[open] .chevron { transform: rotate(180deg); }
+
+    .status-tag {
+      white-space: nowrap;
+      font-size: 0.82rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .tag-good  { background: rgba(58,171,140,0.16); color: #1f7a58; }
+    .tag-work  { background: rgba(124,110,224,0.15); color: var(--obj1); }
+    .tag-watch { background: rgba(240,179,95,0.22);  color: #8a5a0a; }
+
+    /* ── DETAILS CONTENT — prose layout ── */
+    .details-content {
+      padding: 0 20px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .info-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .info-box.ib2 { border-color: rgba(58,171,140,0.2); }
+
+    .info-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .info-box h4 .hicon { font-size: 1rem; }
+
+    /* Prose instead of lists */
+    .info-box p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .info-box p + p { margin-top: 8px; }
+
+    /* Keep ul for cases where items are genuinely list-like */
+    .info-box ul {
+      margin: 0; padding-left: 0;
+      list-style: none;
+    }
+    .info-box ul li {
+      font-size: 0.94rem;
+      color: var(--text);
+      padding: 5px 0 5px 20px;
+      position: relative;
+      line-height: 1.55;
+    }
+    .info-box ul li::before {
+      content: "→";
+      position: absolute; left: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .info-box.ib2 ul li::before { color: var(--obj2); }
+
+    /* ── NOTES GRID ── */
+    .section-title-plain {
+      margin: 40px 0 14px;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      color: var(--muted);
+    }
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-top: 0;
+    }
+    .note-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .note-icon {
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      background: #f0ecfc;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .note-card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--obj1); }
+    .note-card p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+
+    /* ── CALLOUT ── */
+    .callout {
+      margin-top: 28px;
+      background: linear-gradient(135deg, rgba(124,110,224,0.10), rgba(58,171,140,0.06));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 26px;
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .callout-icon {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background: var(--obj1-soft);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .callout h3 { margin: 0 0 8px; color: var(--obj1); font-size: 1.05rem; }
+    .callout p { margin: 0; font-size: 0.96rem; color: var(--text); }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>OKR 2026 ERICA — A CHE PUNTO SIAMO</h1>
+    <p>Stato attuale degli obiettivi assegnati, con focus su avanzamento reale, attività preparatorie già in corso, criticità gestite e prossimi passi per il secondo quarter.</p>
+    <div class="hero-meta">
+      <div class="pill">📅 Aprile 2026</div>
+      <div class="pill">🤝 Meeting di allineamento</div>
+      <div class="pill">🎯 Focus: monitoraggio e consolidamento processi</div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="overview-grid">
+    <div class="overview-card">
+      <div class="overview-icon i1">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3L4 7v5c0 4.4 3.4 8.5 8 9.5 4.6-1 8-5.1 8-9.5V7L12 3z" fill="none" stroke="#7c6ee0" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#7c6ee0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h3>Obiettivo 1 · Cultura del training</h3>
+        <div class="overview-value ov1">30%</div>
+        <p>Piattaforma in sistemazione, basi impostate e idee già chiare; la parte più misurabile deve ancora partire.</p>
+      </div>
+    </div>
+    <div class="overview-card">
+      <div class="overview-icon i2">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="#3aab8c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#3aab8c" stroke-width="2"/></svg>
+      </div>
+      <div>
+        <h3>Obiettivo 2 · Compliance sicurezza</h3>
+        <div class="overview-value ov2">65%</div>
+        <p>Sicurezza e medicina ben presidiate; resta da razionalizzare il sistema strumenti e alert.</p>
+      </div>
+    </div>
+    <div class="overview-card">
+      <div class="overview-icon ix">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="#7c6ee0" stroke-width="2"/><path d="M8 9h8M8 13h5" stroke="#7c6ee0" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h3>Attività trasversali</h3>
+        <p>Monitoraggio JOC, creazione contenuti interni e supporto operativo ad altre funzioni aziendali.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       OBIETTIVO 1 — CULTURA DEL TRAINING
+       ═══════════════════════════════════════════ -->
+  <h2 class="section-title">
+    <span class="section-title-icon st1">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3L2 9l10 6 10-6-10-6z" stroke="#7c6ee0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" stroke="#7c6ee0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    1. Cultura del training
+    <span class="weight-badge">peso 70%</span>
+  </h2>
+
+  <section class="goal-card g1">
+    <div class="goal-top">
+      <div>
+        <div class="goal-head">
+          <div class="goal-badge gb1">70%</div>
+          <div class="goal-title">
+            <h2>Creazione di una cultura aziendale legata alla formazione continua di tutti i livelli della popolazione</h2>
+            <p>Obiettivo in fase di costruzione: il focus attuale è creare una base stabile, pulita e sostenibile per poter monitorare e sviluppare la nuova Academy in modo affidabile e intuitivo, così che i dipendenti siano invogliati a seguire i corsi proposti.</p>
+          </div>
+        </div>
+      </div>
+      <div class="progress-panel">
+        <div class="progress-number pn1">30%</div>
+        <div class="bar b1"><span style="width:30%"></span></div>
+        <div class="mini-label"><strong>Stato:</strong> fase iniziale — basi in corso di costruzione</div>
+      </div>
+    </div>
+
+    <!-- KR 1 -->
+    <details open>
+      <summary>
+        <span class="summary-left"><span class="kr-dot kd1"></span>KR 1 — Monitoraggio fruizione e-learning con tasso di completamento all'80% entro 1 settimana · 2° quarter</span>
+        <span class="status-tag tag-work">Da consolidare</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="details-content">
+        <div class="info-box">
+          <h4><span class="hicon">🔧</span> Cosa sto facendo</h4>
+          <p>Sto seguendo da vicino la nuova piattaforma e-learning appena avviata, gestendo le criticità iniziali emerse nell'utilizzo quotidiano. Sto monitorando gli accessi della popolazione aziendale — la percentuale è ancora bassa — e verificando che le iscrizioni ai corsi siano corrette e complete. Vorrei inviare una comunicazione più accattivante per incentivare gli accessi, ma prima è necessario avere tutto in ordine.</p>
+        </div>
+        <div class="info-box">
+          <h4><span class="hicon">📌</span> Note</h4>
+          <p>In questa fase sto costruendo la base per un monitoraggio davvero attendibile. Al momento non abbiamo ancora caricato nuovi contenuti — i corsi attivi sono quelli della vecchia piattaforma — quindi i dati di completamento sono poco rappresentativi. La priorità è avere un'Academy pulita, chiara e funzionante; solo dopo sarà sensato misurare tempi e completamenti.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- KR 2 -->
+    <details>
+      <summary>
+        <span class="summary-left"><span class="kr-dot kd1"></span>KR 2 — Tempo di completamento corsi: fruizione entro 10 giorni lavorativi dall'assegnazione · 2° quarter</span>
+        <span class="status-tag tag-watch">Ancora all'inizio</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="details-content">
+        <div class="info-box">
+          <h4><span class="hicon">🔧</span> Cosa sto facendo</h4>
+          <p>Sto attendendo la stabilizzazione della piattaforma e sto preparando le condizioni per leggere in modo affidabile i tempi reali di fruizione, evitando di basarmi su dati ancora sporchi o incompleti.</p>
+        </div>
+        <div class="info-box">
+          <h4><span class="hicon">📌</span> Note</h4>
+          <p>L'obiettivo è attivare un monitoraggio credibile su assegnazioni e tempi effettivi di fruizione. Questo indicatore dipende direttamente da una base dati Academy pulita e coerente.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- KR 3 -->
+    <details>
+      <summary>
+        <span class="summary-left"><span class="kr-dot kd1"></span>KR 3 — Piano editoriale contenuti su piattaforma per tutto il 2026 (min. 1 comunicazione ogni 2 mesi) · 4° quarter</span>
+        <span class="status-tag tag-work">Idee già impostate</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="details-content">
+        <div class="info-box">
+          <h4><span class="hicon">🔧</span> Cosa sto facendo</h4>
+          <p>La priorità immediata è la pulizia della piattaforma e la risoluzione delle criticità aperte. Ho già impostato l'idea di un percorso dedicato ai responsabili per mostrare le potenzialità della nuova Academy, e ho avviato le prime riflessioni su iniziative rivolte anche ai dipendenti esterni.</p>
+        </div>
+        <div class="info-box">
+          <h4><span class="hicon">📌</span> Note</h4>
+          <p>Apertura progressiva dei corsi soft skills acquistati dal fornitore, attivazione nuovi contenuti con una logica più coinvolgente — non come semplice caricamento. Sto valutando iniziative di gamification, con un possibile avvio di un corso di retraining sulla nota spese.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- KR 4 -->
+    <details>
+      <summary>
+        <span class="summary-left"><span class="kr-dot kd1"></span>KR 4 — Survey di gradimento corsi con risultato medio obiettivo 4/5 · 4° quarter</span>
+        <span class="status-tag tag-watch">Da far partire davvero</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="details-content">
+        <div class="info-box">
+          <h4><span class="hicon">🔧</span> Cosa sto facendo</h4>
+          <p>Ho avviato le prime riflessioni su come raccogliere feedback strutturati e confrontabili nel tempo, con l'idea di creare survey che non siano percepite come obbligatorie o noiose, ma che aiutino concretamente a capire le necessità dei dipendenti.</p>
+        </div>
+        <div class="info-box">
+          <h4><span class="hicon">📌</span> Note</h4>
+          <p>Il passo successivo è attivare nuovi corsi su cui raccogliere dati significativi di gradimento, definire il format della survey e standardizzare il processo di raccolta. L'obiettivo è orientare i contenuti futuri nel modo più efficace possibile.</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       OBIETTIVO 2 — COMPLIANCE SICUREZZA
+       ═══════════════════════════════════════════ -->
+  <h2 class="section-title">
+    <span class="section-title-icon st2">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3L4 7v5c0 4.4 3.4 8.5 8 9.5 4.6-1 8-5.1 8-9.5V7L12 3z" stroke="#3aab8c" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#3aab8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    2. Compliance sicurezza e medicina
+    <span class="weight-badge">peso 30%</span>
+  </h2>
+
+  <section class="goal-card g2">
+    <div class="goal-top">
+      <div>
+        <div class="goal-head">
+          <div class="goal-badge gb2">30%</div>
+          <div class="goal-title">
+            <h2>Garantire la piena compliance in materia di formazione sicurezza e sorveglianza sanitaria</h2>
+            <p>Obiettivo già ben avanzato sul presidio operativo: la situazione è monitorata, le principali aree sono sotto controllo e resta da razionalizzare il sistema strumenti-alert.</p>
+          </div>
+        </div>
+      </div>
+      <div class="progress-panel p2">
+        <div class="progress-number pn2">65%</div>
+        <div class="bar b2"><span style="width:65%"></span></div>
+        <div class="mini-label"><strong>Stato:</strong> ben avviato e sotto controllo</div>
+        <div class="mini-label" style="margin-top:6px"><strong>In corso:</strong> sorveglianza quasi chiusa, monitoraggio sicurezza attivo, sistemi da semplificare</div>
+      </div>
+    </div>
+
+    <!-- KR 1 -->
+    <details class="d2" open>
+      <summary>
+        <span class="summary-left"><span class="kr-dot kd2"></span>KR 1 — Copertura formativa obbligatoria al 100% per tutte le risorse coinvolte · 1° quarter</span>
+        <span class="status-tag tag-good">A buon punto</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="details-content">
+        <div class="info-box ib2">
+          <h4><span class="hicon">🏢</span> Sicurezza obbligatoria</h4>
+          <p>I dipendenti interni ed esterni sono quasi tutti in regola. I JOC sono in monitoraggio e a breve si definirà come procedere. Resta da chiarire la modalità di erogazione della formazione GDPR.</p>
+        </div>
+        <div class="info-box ib2">
+          <h4><span class="hicon">👤</span> Figure specialistiche</h4>
+          <p>La situazione è nel complesso a buon punto. Su preposti, dirigenti, RLS e datori di lavoro è necessario un ultimo allineamento per chiudere definitivamente la situazione.</p>
+        </div>
+        <div class="info-box ib2">
+          <h4><span class="hicon">🏥</span> Sorveglianza sanitaria</h4>
+          <p>La sorveglianza sanitaria dei dipendenti di sede è quasi interamente coperta: resta un solo dipendente da visitare, con visita già fissata. Il monitoraggio dei nuovi ingressi e delle esigenze future è costante.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- KR 2 -->
+    <details class="d2">
+      <summary>
+        <span class="summary-left"><span class="kr-dot kd2"></span>KR 2 — Sistema di alert automatici per formazione sicurezza e sorveglianza sanitaria (Academy + Safety) · 2° quarter</span>
+        <span class="status-tag tag-work">Da mettere in ordine</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="details-content">
+        <div class="info-box ib2">
+          <h4><span class="hicon">📋</span> Situazione attuale</h4>
+          <p>Sono attivi file Excel per il monitoraggio formativo, caricamento attestati su MyIntranet, scadenziari su Academy per interni ed esterni, scadenziari JOC tramite ZAC e Skilla, e l'applicativo Safety Zucchetti con ulteriori scadenziari sicurezza e medicina.</p>
+        </div>
+        <div class="info-box ib2">
+          <h4><span class="hicon">⚠️</span> Criticità rilevata</h4>
+          <p>Gli strumenti attualmente attivi sono troppi e producono duplicazioni: spesso lo stesso dato viene aggiornato più volte in sistemi diversi, con rischio di disallineamento e spreco di tempo operativo.</p>
+        </div>
+        <div class="info-box ib2">
+          <h4><span class="hicon">🎯</span> Direzione di lavoro</h4>
+          <p>L'obiettivo è identificare un sistema principale di riferimento, ridurre le ridondanze operative e costruire alert automatici affidabili solo dopo aver definito l'architettura di processo più efficace.</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- KR 3 -->
+    <details class="d2">
+      <summary>
+        <span class="summary-left"><span class="kr-dot kd2"></span>KR 3 — Report periodici (almeno semestrali) da condividere con la Direzione · 4° quarter</span>
+        <span class="status-tag tag-work">Pronto ma da migliorare</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="details-content">
+        <div class="info-box ib2">
+          <h4><span class="hicon">✅</span> Cosa c'è già</h4>
+          <p>I monitoraggi sono attivi e i file sono già strutturati. Ho una visione chiara dei dati rilevanti da portare a sintesi per la Direzione.</p>
+        </div>
+        <div class="info-box ib2">
+          <h4><span class="hicon">➡️</span> Prossimi passi</h4>
+          <p>Una volta semplificata l'architettura degli strumenti, la produzione di report sarà molto più lineare. Il passo successivo è definire il sistema da cui estrarre il dato principale, standardizzare il formato della reportistica e fissarne la periodicità.</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+
+  <!-- ATTIVITÀ TRASVERSALI -->
+  <h2 class="section-title-plain">↳ Attività trasversali che stanno occupando tempo ma generano valore</h2>
+  <section class="notes-grid">
+    <div class="note-card">
+      <div class="note-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#7c6ee0" stroke-width="2"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6" stroke="#7c6ee0" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h3>Monitoraggio JOC</h3>
+        <p>Sto seguendo il monitoraggio di oltre 2.000 dipendenti JOC per capire quante persone sono davvero coperte e quante sono ancora fuori dalla fotografia aggiornata.</p>
+      </div>
+    </div>
+    <div class="note-card">
+      <div class="note-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#7c6ee0" stroke-width="2"/><path d="M8 9h8M8 13h5M8 17h3" stroke="#7c6ee0" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h3>Creazione contenuti interni</h3>
+        <p>Sto sviluppando contenuti richiesti da altri colleghi, tra cui materiali SMETA, Retail Content, Sisal, spostamento di corsi utili ai JOC su Zac.</p>
+      </div>
+    </div>
+    <div class="note-card">
+      <div class="note-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="#7c6ee0" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="#7c6ee0" stroke-width="2"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="#7c6ee0" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h3>Supporto ad altre funzioni</h3>
+        <p>Sto collaborando con il recruiting su alcune richieste operative specifiche legati ai loro obiettivi e alle necessità del reparto.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALLOUT FINALE -->
+  <section class="callout">
+    <div class="callout-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#7c6ee0" stroke-width="2"/><path d="M12 8v4M12 16h.01" stroke="#7c6ee0" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <h3>Breve riepilogo</h3>
+      <p>Credo di essere a buon punto su alcuni temi, ma leggermente rallentata su altri. Non vedo grosse criticità che mi impediscano di raggiungere gli obiettivi prefissati, ma ritengo opportuno chiarire alcuni dettagli per procedere con maggiore fluidità.</p>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
